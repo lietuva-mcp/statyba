@@ -1,0 +1,52 @@
+{
+ "_data": [
+  {
+   "objekto_id": "2dd9cb5c89beac4",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 8.4,
+   "statybos_metai": 1993,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 80, LT-28176",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  },
+  {
+   "objekto_id": "334d5e28b6a448e",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 7.9,
+   "statybos_metai": 1990,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 82, LT-28176",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  },
+  {
+   "objekto_id": "41f1033aaa1492d",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 8.9,
+   "statybos_metai": 1992,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 8, LT-28177",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  },
+  {
+   "objekto_id": "a63fb74d156d63c",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 7.5,
+   "statybos_metai": 1990,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 88, LT-28176",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  },
+  {
+   "objekto_id": "b62dfce7e218d6f",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 7.5,
+   "statybos_metai": 1990,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 84, LT-28176",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  },
+  {
+   "objekto_id": "c9313d590dd147c",
+   "nusidevejimo_balas": null,
+   "rizikos_balas": 7.7,
+   "statybos_metai": 1990,
+   "adresas": "Utenos rajono sav., Utena, Aukštakalnio g. 86, LT-28176",
+   "iraso_sukurimo_data": "2025-10-31T10:23:49"
+  }
+ ]
+}

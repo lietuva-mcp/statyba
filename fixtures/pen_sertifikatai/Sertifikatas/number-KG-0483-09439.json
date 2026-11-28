@@ -1,0 +1,22 @@
+{
+ "_data": [
+  {
+   "nr": "KG-0483-09439",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-44, Tauragės m., Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.57,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2022-06-07",
+   "galiojimas": "2032-06-07",
+   "pastaba": null,
+   "atestatas": 483
+  }
+ ]
+}

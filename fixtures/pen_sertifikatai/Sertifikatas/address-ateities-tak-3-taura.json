@@ -1,0 +1,292 @@
+{
+ "_data": [
+  {
+   "nr": "KG-0493-21015",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-31, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 50.09,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2025-03-20",
+   "galiojimas": "2035-03-20",
+   "pastaba": null,
+   "atestatas": 493
+  },
+  {
+   "nr": "KG-0122-05545",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 0,
+   "adresas": "Ateities tak. 3, Tauragė, Tauragės r. sav.",
+   "klase": "F",
+   "plotas": 2589.57,
+   "sildymas": 163.59,
+   "saltiniai": "Šil.įrenginys_1: Šilumos tinklai + pastato šilumos punktas",
+   "co2": 22.6,
+   "isdavimas": "2023-05-25",
+   "galiojimas": "2033-05-25",
+   "pastaba": null,
+   "atestatas": 122
+  },
+  {
+   "nr": "KG-0483-09439",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-44, Tauragės m., Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.57,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2022-06-07",
+   "galiojimas": "2032-06-07",
+   "pastaba": null,
+   "atestatas": 483
+  },
+  {
+   "nr": "KG-0500-06035",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-12, Tauragės m., Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 62.71,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2020-07-10",
+   "galiojimas": "2030-07-10",
+   "pastaba": null,
+   "atestatas": 500
+  },
+  {
+   "nr": "KG-0497-02914",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-41, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.57,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2019-10-21",
+   "galiojimas": "2029-10-21",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0500-04402",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-38, Tauragės m., Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.57,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2019-04-05",
+   "galiojimas": "2029-04-05",
+   "pastaba": null,
+   "atestatas": 500
+  },
+  {
+   "nr": "KG-0497-02300",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-15, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 62.71,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2018-11-29",
+   "galiojimas": "2028-11-29",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-01774",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-4, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 49.61,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2017-10-16",
+   "galiojimas": "2027-10-16",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-01584",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-23, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.39,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2017-06-16",
+   "galiojimas": "2027-06-16",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-01293",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-16, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 50.19,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2016-11-25",
+   "galiojimas": "2026-11-25",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-00493",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-21, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 63.91,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2015-07-10",
+   "galiojimas": "2025-07-10",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-00289",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3-9, LT-72287 Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 62.71,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": 0.0,
+   "isdavimas": "2015-02-10",
+   "galiojimas": "2025-02-10",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0497-0200",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3 - 19, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 50.19,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": null,
+   "isdavimas": "2014-11-26",
+   "galiojimas": "2024-11-26",
+   "pastaba": null,
+   "atestatas": 497
+  },
+  {
+   "nr": "KG-0499-0261",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3 - 18, Tauragės m., Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 63.91,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": null,
+   "isdavimas": "2014-08-11",
+   "galiojimas": "2024-08-11",
+   "pastaba": null,
+   "atestatas": 499
+  },
+  {
+   "nr": "KG-0031-14013",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3 - 13, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 49.61,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": null,
+   "isdavimas": "2014-03-14",
+   "galiojimas": "2024-03-14",
+   "pastaba": null,
+   "atestatas": 31
+  },
+  {
+   "nr": "KG-0031-3589",
+   "paskirtis": {
+    "paskirtis": "KG",
+    "grupe": "GYV"
+   },
+   "pozymis": 1,
+   "adresas": "Ateities tak. 3 - 26, Tauragė, Tauragės r. sav.",
+   "klase": "G",
+   "plotas": 36.39,
+   "sildymas": 0.0,
+   "saltiniai": null,
+   "co2": null,
+   "isdavimas": "2013-06-07",
+   "galiojimas": "2023-06-07",
+   "pastaba": null,
+   "atestatas": 31
+  }
+ ]
+}

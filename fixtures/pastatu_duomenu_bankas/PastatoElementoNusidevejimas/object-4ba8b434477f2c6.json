@@ -1,0 +1,88 @@
+{
+ "_data": [
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Išorinės sienos",
+   "tarnavimo_trukme_metais": "50",
+   "nusidevejimo_vertinimas": 4.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Pamatai (cokolis, nuogrinda)",
+   "tarnavimo_trukme_metais": "50",
+   "nusidevejimo_vertinimas": 4.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Šildymo sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 9.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Elektros sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Gaisro aptikimo ir signalizavimo sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Langai, išorinės durys",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Lietaus nuotekų sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Vėdinimo sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Karšto vandens sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 9.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Nuotekų šalinimo sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Stogas",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  },
+  {
+   "objekto_id": "4ba8b434477f2c6",
+   "elemento_pavadinimas": "Dujų sistema",
+   "tarnavimo_trukme_metais": "30",
+   "nusidevejimo_vertinimas": 5.0,
+   "iraso_sukurimo_data": "2026-06-30T13:45:19"
+  }
+ ]
+}

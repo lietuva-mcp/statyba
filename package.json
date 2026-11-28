@@ -1,0 +1,54 @@
+{
+  "name": "@lietuva-mcp/statyba",
+  "version": "0.1.0",
+  "description": "Construction in Lithuania for Claude and any MCP client: a building's or plot's permits and other construction documents, its energy performance certificates and its condition, from the open data of Statybos sektoriaus vystymo agentūra (Infostatyba). Zero dependencies.",
+  "type": "module",
+  "imports": {
+    "#*": "./src/*.ts"
+  },
+  "license": "MIT",
+  "bin": {
+    "statyba-mcp": "dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "dev": "node src/main.ts",
+    "build": "tsc --noEmit && tsup",
+    "prepublishOnly": "npm run lint && npm test && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "format": "biome check --write",
+    "lint": "biome check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/node": "^24.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lietuva-mcp/statyba.git"
+  },
+  "homepage": "https://github.com/lietuva-mcp/statyba",
+  "bugs": {
+    "url": "https://github.com/lietuva-mcp/statyba/issues"
+  },
+  "keywords": [
+    "lithuania",
+    "construction",
+    "building-permits",
+    "energy-performance-certificate",
+    "infostatyba",
+    "open-data",
+    "mcp",
+    "model-context-protocol",
+    "claude"
+  ]
+}
