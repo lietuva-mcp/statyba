@@ -50,5 +50,17 @@
     "mcp",
     "model-context-protocol",
     "claude"
-  ]
+  ],
+  "lietuva": {
+    "domain": "ssva.lt",
+    "title": "SSVA",
+    "kind": "Statybos leidimai ir energinis naudingumas",
+    "summary": "A building's construction permits and documents, energy certificates and condition, by building, plot or address.",
+    "description": "The Construction Sector Development Agency's open data: building permits, completion declarations and other Infostatyba documents for a building, plot or address, energy performance certificates with their class, and a building's wear and risk from the buildings data bank.",
+    "tags": [
+      "open data",
+      "construction"
+    ],
+    "dataLicence": "SSVA open data, CC BY 4.0"
+  }
 }

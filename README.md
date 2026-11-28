@@ -92,11 +92,11 @@ lists the laws and the privacy policy, and the datasets are CC BY 4.0.
 
 ## The data
 
-| Tool | Dataset | Licence |
+| Dataset | Tool | Licence |
 | --- | --- | --- |
-| `statyba_documents` | [Statiniai ir su jais susiję dokumentai Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“](https://data.gov.lt/datasets/1000/) (`datasets/gov/ssva/infostatyba`), updated daily | CC BY 4.0 |
-| `statyba_energy_certificates` | [Duomenys apie pastatų energinio naudingumo sertifikatus](https://data.gov.lt/datasets/2366/) (`datasets/gov/ssva/pen_sertifikatai`), updated monthly | CC BY 4.0 |
-| `statyba_building_condition` | [Pastatų ir jų elementų rizikos bei nusidėvėjimo duomenų rinkiniai](https://data.gov.lt/datasets/4143/) (`datasets/gov/ssva/pastatu_duomenu_bankas`), updated weekly | CC BY 4.0 |
+| [Statiniai ir su jais susiję dokumentai Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“](https://data.gov.lt/datasets/1000/) (`datasets/gov/ssva/infostatyba`), updated daily | `statyba_documents` | CC BY 4.0 |
+| [Duomenys apie pastatų energinio naudingumo sertifikatus](https://data.gov.lt/datasets/2366/) (`datasets/gov/ssva/pen_sertifikatai`), updated monthly | `statyba_energy_certificates` | CC BY 4.0 |
+| [Pastatų ir jų elementų rizikos bei nusidėvėjimo duomenų rinkiniai](https://data.gov.lt/datasets/4143/) (`datasets/gov/ssva/pastatu_duomenu_bankas`), updated weekly | `statyba_building_condition` | CC BY 4.0 |
 
 The licences were read on each dataset's page on data.gov.lt (2026-11-28), its "Licencija" line. Every answer carries
 its attribution on its last line, such as `_Source: Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų
