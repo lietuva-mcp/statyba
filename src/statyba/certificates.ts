@@ -1,11 +1,15 @@
+import type { Source } from '#mcp/markdown'
 import type { Lookup } from '#statyba/args'
 import { amount, fieldsOf, flag, joined, required, text } from '#statyba/fields'
 import type { Spinta } from '#statyba/spinta'
 
 /** The attribution CC BY 4.0 asks of an answer. */
-export const CERTIFICATES_SOURCE =
-  'Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų energinio naudingumo sertifikatus (open data, ' +
-  'data.gov.lt/datasets/2366, CC BY 4.0)'
+export const CERTIFICATES_SOURCE: Source = {
+  from:
+    'Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų energinio naudingumo sertifikatus (open data, ' +
+    'data.gov.lt/datasets/2366)',
+  licence: 'CC BY 4.0',
+}
 
 const MODEL = 'pen_sertifikatai/Sertifikatas'
 
@@ -38,10 +42,9 @@ export type Certificate = {
 }
 
 export type Certificates = {
-  query: Record<string, string>
+  searched: string
   certificates: Certificate[]
   complete: boolean
-  source: string
 }
 
 export async function certificatesOf(
@@ -52,10 +55,9 @@ export async function certificatesOf(
   const filter = `${lookup.filter}&${FIELDS}&sort(-isdavimas)&limit(${CERTIFICATE_LIMIT})`
   const rows = await api.rows({ model: MODEL, filter }, certificateOf, signal)
   return {
-    query: lookup.query,
+    searched: lookup.searched,
     certificates: rows.filter((c) => lookup.holds(c.address)),
     complete: rows.length < CERTIFICATE_LIMIT,
-    source: CERTIFICATES_SOURCE,
   }
 }
 

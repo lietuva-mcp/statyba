@@ -1,13 +1,17 @@
+import type { Source } from '#mcp/markdown'
 import { withoutContacts } from '#site/contacts'
 import type { Lookup } from '#statyba/args'
 import { fieldsOf, required, text, whole } from '#statyba/fields'
 import type { Spinta } from '#statyba/spinta'
 
 /** The attribution CC BY 4.0 asks of an answer. */
-export const DOCUMENTS_SOURCE =
-  'Statybos sektoriaus vystymo agentūra, Statiniai ir su jais susiję dokumentai Lietuvos Respublikos statybos ' +
-  'leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ (open data, ' +
-  'data.gov.lt/datasets/1000, CC BY 4.0)'
+export const DOCUMENTS_SOURCE: Source = {
+  from:
+    'Statybos sektoriaus vystymo agentūra, Statiniai ir su jais susiję dokumentai Lietuvos Respublikos statybos ' +
+    'leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ (open data, ' +
+    'data.gov.lt/datasets/1000)',
+  licence: 'CC BY 4.0',
+}
 
 const MODEL = 'infostatyba/Statinys'
 
@@ -59,10 +63,9 @@ export type Document = {
 }
 
 export type Documents = {
-  query: Record<string, string>
+  searched: string
   documents: Document[]
   complete: boolean
-  source: string
 }
 
 /** One row: its document, the building in it, and the plot it stands on. */
@@ -83,10 +86,9 @@ export async function documentsOf(
     rows.filter((r): r is Row => r !== null && lookup.holds(r.building.address)),
   )
   return {
-    query: lookup.query,
+    searched: lookup.searched,
     documents: found.slice(0, DOCUMENT_LIMIT),
     complete: rows.length < ROW_LIMIT && found.length <= DOCUMENT_LIMIT,
-    source: DOCUMENTS_SOURCE,
   }
 }
 

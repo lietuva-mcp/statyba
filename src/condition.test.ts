@@ -1,17 +1,21 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
+import { groupsIn, labelsIn, sourceIn, tableAfter } from '#test/markdown'
 import { closeWorlds, quick } from '#test/world'
 
 afterEach(closeWorlds)
 
-type Inspection = Record<string, unknown> & { risks: Record<string, unknown>[] }
-type Building = Record<string, unknown> & {
-  element_wear: Record<string, unknown>[]
-  inspections: Inspection[]
+/** The `####` headings an answer holds, in order: each building's element wear and inspections. */
+function partsIn(text: string): string[] {
+  return text
+    .split('\n')
+    .filter((line) => line.startsWith('#### '))
+    .map((line) => line.slice(5))
 }
 
-function buildingsOf(json: Record<string, unknown>): Building[] {
-  return json.buildings as Building[]
+/** The label lines under a `####` heading, by label. */
+function labelsUnder(text: string, heading: string): Map<string, string> {
+  return labelsIn(text.replace(`#### ${heading}`, `### ${heading}`), heading)
 }
 
 test("a building's risk scores at its address, by inspection, newest first", async () => {
@@ -21,38 +25,40 @@ test("a building's risk scores at its address, by inspection, newest first", asy
     place: 'Utena',
   })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, { address: 'Aukštakalnio g. 8', place: 'Utena' })
-  assert.equal(answer.json.complete, true)
-  assert.match(String(answer.json.source), /data\.gov\.lt\/datasets\/4143, CC BY 4\.0/)
-  // Aukštakalnio g. 80 to 88 hold "Aukštakalnio g. 8" too, and are other buildings.
-  const buildings = buildingsOf(answer.json)
-  assert.equal(buildings.length, 1)
-  const [building] = buildings
-  assert.deepEqual(
-    { ...building, inspections: building?.inspections.map((i) => [i.document, i.risks.length]) },
-    {
-      address: 'Utenos rajono sav., Utena, Aukštakalnio g. 8, LT-28177',
-      built: 1992,
-      wear_score: null,
-      risk_score: 8.9,
-      as_of: '2025-10-31',
-      element_wear: [],
-      inspections: [
-        ['NSA-2026-0009921-01', 19],
-        ['KAA-2026-0003037-01', 19],
-      ],
-    },
+  assert.match(answer.text, /^## Building condition: Aukštakalnio g\. 8, Utena, 1 found\n/)
+  assert.match(
+    sourceIn(answer.text),
+    /data\.gov\.lt\/datasets\/4143\), CC BY 4\.0, read 2026-11-28\._$/,
   )
-  const [latest] = building?.inspections ?? []
-  assert.equal(latest?.type, 'Observation')
-  assert.equal(latest?.date, '2026-09-16')
-  assert.deepEqual(latest?.risks[0], {
-    element: 'Išorinės sienos',
-    category: 'Mechaninis atsparumas ir pastovumas',
-    risk_score: 5,
-    score: 1,
-    max_score: 10,
-    critical: false,
+  // Aukštakalnio g. 80 to 88 hold "Aukštakalnio g. 8" too, and are other buildings.
+  const address = 'Utenos rajono sav., Utena, Aukštakalnio g. 8, LT-28177'
+  assert.deepEqual(groupsIn(answer.text), [address])
+  assert.deepEqual(
+    labelsIn(answer.text, address),
+    new Map([
+      ['Built', '1992'],
+      ['Wear score', '—'],
+      ['Risk score', '8.9'],
+      ['Recorded', '2025-10-31'],
+    ]),
+  )
+  // No element wear assessed: no table of it.
+  assert.deepEqual(partsIn(answer.text), [
+    'Inspection NSA-2026-0009921-01',
+    'Inspection KAA-2026-0003037-01',
+  ])
+  assert.equal(tableAfter(answer.text, '#### Inspection NSA-2026-0009921-01').length, 19)
+  assert.equal(tableAfter(answer.text, '#### Inspection KAA-2026-0003037-01').length, 19)
+  const latest = labelsUnder(answer.text, 'Inspection NSA-2026-0009921-01')
+  assert.equal(latest.get('Type'), 'Observation')
+  assert.equal(latest.get('Date'), '2026-09-16')
+  assert.deepEqual(tableAfter(answer.text, '#### Inspection NSA-2026-0009921-01')[0], {
+    Element: 'Išorinės sienos',
+    Category: 'Mechaninis atsparumas ir pastovumas',
+    'Risk score': '5',
+    Score: '1',
+    'Max score': '10',
+    Critical: 'no',
   })
   assert.equal(api.seen.length, 3)
   assert.match(
@@ -71,27 +77,30 @@ test("a building's element wear: each element's service life and wear", async ()
     place: 'Kaunas',
   })
   assert.equal(answer.isError, false, answer.text)
-  const [building] = buildingsOf(answer.json)
-  assert.equal(building?.wear_score, 81)
-  assert.equal(building?.risk_score, null)
-  assert.deepEqual(building?.inspections, [])
-  assert.equal(building?.element_wear.length, 12)
-  assert.deepEqual(building?.element_wear[0], {
-    element: 'Išorinės sienos',
-    service_life_years: 50,
-    wear: 4,
-    assessed: '2026-06-30',
+  const [building = ''] = groupsIn(answer.text)
+  const scores = labelsIn(answer.text, building)
+  assert.equal(scores.get('Wear score'), '81')
+  assert.equal(scores.get('Risk score'), '—')
+  // No inspections: no table of them.
+  assert.deepEqual(partsIn(answer.text), ['Element wear'])
+  const wear = tableAfter(answer.text, '#### Element wear')
+  assert.equal(wear.length, 12)
+  assert.deepEqual(wear[0], {
+    Element: 'Išorinės sienos',
+    'Service life (years)': '50',
+    Wear: '4',
+    Assessed: '2026-06-30',
   })
 })
 
-test('an address with no assessed building is an empty list, and its elements are not asked for', async () => {
+test('an address with no assessed building is one sentence, and its elements are not asked for', async () => {
   const { client, api } = await quick()
   const answer = await client.call('statyba_building_condition', {
     address: 'Voveraičių g. 3',
     place: 'Alytus',
   })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.buildings, [])
+  assert.equal(answer.text, 'No assessed building at Voveraičių g. 3, Alytus.')
   assert.equal(api.seen.length, 1)
 })
 

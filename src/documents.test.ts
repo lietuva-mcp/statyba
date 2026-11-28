@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 import { savedRows } from '#test/fake-api'
-import { closeWorlds, quick } from '#test/world'
+import { sourceIn, tableAfter } from '#test/markdown'
+import { closeWorlds, quick, READ_ON } from '#test/world'
 
 afterEach(closeWorlds)
 
@@ -10,24 +11,48 @@ const STATINYS = 'infostatyba/Statinys'
 /** Voveraičių g. 3, Alytus: a house rebuilt under a permit, then declared finished. */
 const HOUSE = { unique_number: '1192-5002-0018' }
 
-type Building = Record<string, unknown> & { plots: Record<string, unknown>[] }
-type Document = Record<string, unknown> & { buildings: Building[] }
-
-function documentsOf(json: Record<string, unknown>): Document[] {
-  return json.documents as Document[]
+/** The documents an answer lists, in its order. */
+function documentsOf(text: string): Record<string, string>[] {
+  return tableAfter(text, '### Documents')
 }
+
+/** The buildings an answer lists, each with the document it is in. */
+function buildingsOf(text: string): Record<string, string>[] {
+  return tableAfter(text, '### Buildings')
+}
+
+/** A garage, a pool and a sauna declared finished on one plot in Varėna. */
+const DECLARATION = `## Construction documents: document number ARCCR-100-220427-07240, 1 found
+
+### Documents
+
+| Number | Date | Type | Kind | Status | Entry date | Project | Project number | Project year |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ARCCR-100-220427-07240 | 2022-04-27 | Deklaracija apie statybos užbaigimą / paskirties keitimą (tik registruojama) | aktas | Galiojantis | — | — | — | — |
+
+### Buildings
+
+| Document | Unique number | Name | Purpose | New purpose | Category | Works | Built | Address | Plots |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ARCCR-100-220427-07240 | 4400-2840-5954 | Garažas | Garažas (esantis namų valdoje) | — | Nesudėtingasis | Naujo statinio statyba | — | Varėna, Šilo g. 39 | 3875/0003:166 (Registruotas) |
+| ARCCR-100-220427-07240 | 4400-5478-8154 | Baseinas | Kiti pastatai, skirti pagalbinio ūkio reikmėms | — | Nesudėtingasis | Naujo statinio statyba | — | Varėna, Šilo g. 39 | 3875/0003:166 (Registruotas) |
+| ARCCR-100-220427-07240 | 4400-2840-5954 | Pirtis | Pirtis (sauna) | — | Nesudėtingasis | Naujo statinio statyba | — | Varėna, Šilo g. 39 | 3875/0003:166 (Registruotas) |
+
+_Source: Statybos sektoriaus vystymo agentūra, Statiniai ir su jais susiję dokumentai Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ (open data, data.gov.lt/datasets/1000), CC BY 4.0, read ${READ_ON}._`
 
 test("a building's documents by its unique number, newest first, each with what it covers", async () => {
   const { client, api } = await quick()
   const answer = await client.call('statyba_documents', HOUSE)
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, HOUSE)
-  assert.equal(answer.json.complete, true)
-  assert.match(String(answer.json.source), /data\.gov\.lt\/datasets\/1000, CC BY 4\.0/)
-  const documents = documentsOf(answer.json)
+  assert.match(answer.text, /^## Construction documents: unique number 1192-5002-0018, 7 found\n/)
+  assert.match(
+    sourceIn(answer.text),
+    /data\.gov\.lt\/datasets\/1000\), CC BY 4\.0, read 2026-11-28\._$/,
+  )
+  const documents = documentsOf(answer.text)
   // The rows the open data holds with no document number name no document: they are not answered.
   assert.deepEqual(
-    documents.map((d) => d.number),
+    documents.map((d) => d.Number),
     [
       'ACCR-20-190617-01747',
       'CCR-20-190617-00519',
@@ -39,33 +64,35 @@ test("a building's documents by its unique number, newest first, each with what 
     ],
   )
   assert.deepEqual(documents[3], {
-    number: 'LRS-11-180627-00009',
-    date: '2018-06-27',
-    type: 'Leidimas rekonstruoti statinį (- ius)',
-    kind: 'aktas',
-    status: 'Galiojantis',
-    entry_date: null,
-    project: {
-      name: 'Vienbučio gyvenamojo namo, Voveraičių g. 3, Alytaus m., rekonstravimo projektas',
-      number: '05/2018',
-      year: 2018,
-    },
-    buildings: [
+    Number: 'LRS-11-180627-00009',
+    Date: '2018-06-27',
+    Type: 'Leidimas rekonstruoti statinį (- ius)',
+    Kind: 'aktas',
+    Status: 'Galiojantis',
+    'Entry date': '—',
+    Project: 'Vienbučio gyvenamojo namo, Voveraičių g. 3, Alytaus m., rekonstravimo projektas',
+    'Project number': '05/2018',
+    'Project year': '2018',
+  })
+  assert.deepEqual(
+    buildingsOf(answer.text).filter((b) => b.Document === 'LRS-11-180627-00009'),
+    [
       {
-        unique_number: '1192-5002-0018',
-        name: 'Gyvenamasis namas',
-        purpose: 'Gyvenamoji (vieno buto pastatai)',
-        new_purpose: null,
-        category: 'Neypatingasis',
-        works: 'Statinio rekonstravimas',
-        built: 1925,
-        address: 'Alytus, Voveraičių g. 3',
-        plots: [{ cadastral_number: '1101/0003:210', registration: 'Registruotas', status: null }],
+        Document: 'LRS-11-180627-00009',
+        'Unique number': '1192-5002-0018',
+        Name: 'Gyvenamasis namas',
+        Purpose: 'Gyvenamoji (vieno buto pastatai)',
+        'New purpose': '—',
+        Category: 'Neypatingasis',
+        Works: 'Statinio rekonstravimas',
+        Built: '1925',
+        Address: 'Alytus, Voveraičių g. 3',
+        Plots: '1101/0003:210 (Registruotas)',
       },
     ],
-  })
-  assert.equal(documents[2]?.entry_date, '2019-06-12')
-  assert.equal(documents[6]?.date, null)
+  )
+  assert.equal(documents[2]?.['Entry date'], '2019-06-12')
+  assert.equal(documents[6]?.Date, '—')
   assert.equal(api.seen.length, 1)
   const [query = ''] = api.seen
   assert.match(
@@ -80,7 +107,7 @@ test('a unique number written with spaces or none is the same number', async () 
   for (const unique_number of ['1192 5002 0018', '119250020018', ' 1192-5002-0018 ']) {
     const answer = await client.call('statyba_documents', { unique_number })
     assert.equal(answer.isError, false, answer.text)
-    assert.deepEqual(answer.json.query, HOUSE)
+    assert.match(answer.text, /^## Construction documents: unique number 1192-5002-0018, /)
   }
   assert.equal(api.asked('unikalus_numeris="1192-5002-0018"'), 3)
 })
@@ -89,10 +116,16 @@ test("a plot's documents by its cadastral number, asked as Infostatyba writes it
   const { client, api } = await quick()
   const answer = await client.call('statyba_documents', { cadastral_number: '3875/0003:0166' })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, { cadastral_number: '3875/0003:166' })
-  const documents = documentsOf(answer.json)
+  assert.match(
+    answer.text,
+    /^## Construction documents: cadastral number 3875\/0003:166, 3 found\n/,
+  )
+  const buildings = buildingsOf(answer.text)
   assert.deepEqual(
-    documents.map((d) => [d.number, d.buildings.map((b) => b.name)]),
+    documentsOf(answer.text).map((d) => [
+      d.Number,
+      buildings.filter((b) => b.Document === d.Number).map((b) => b.Name),
+    ]),
     [
       ['ARCCR-20-230508-05569', ['Baseinas', 'Garažas']],
       ['ARCCR-100-220427-07240', ['Garažas', 'Baseinas', 'Pirtis']],
@@ -113,20 +146,7 @@ test('a document by its number, in any case, with every building it covers', asy
     document_number: 'arccr-100-220427-07240',
   })
   assert.equal(answer.isError, false, answer.text)
-  const [document] = documentsOf(answer.json)
-  assert.equal(document?.number, 'ARCCR-100-220427-07240')
-  assert.equal(
-    document?.type,
-    'Deklaracija apie statybos užbaigimą / paskirties keitimą (tik registruojama)',
-  )
-  assert.deepEqual(
-    document?.buildings.map((b) => [b.unique_number, b.name, b.purpose]),
-    [
-      ['4400-2840-5954', 'Garažas', 'Garažas (esantis namų valdoje)'],
-      ['4400-5478-8154', 'Baseinas', 'Kiti pastatai, skirti pagalbinio ūkio reikmėms'],
-      ['4400-2840-5954', 'Pirtis', 'Pirtis (sauna)'],
-    ],
-  )
+  assert.equal(answer.text, DECLARATION)
   assert.match(api.seen[0] ?? '', /\?dokumento_reg_nr="ARCCR-100-220427-07240"&/)
 })
 
@@ -140,9 +160,9 @@ test('documents at an address, its house number not the start of another', async
   ])
   const answer = await client.call('statyba_documents', { address: 'šilo g. 39', place: 'Varėna' })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, { address: 'Šilo g. 39', place: 'Varėna' })
+  assert.match(answer.text, /^## Construction documents: Šilo g\. 39, Varėna, 3 found\n/)
   assert.deepEqual(
-    documentsOf(answer.json).map((d) => d.number),
+    documentsOf(answer.text).map((d) => d.Number),
     ['ARCCR-20-230508-05569', 'ARCCR-100-220427-07240', 'RCCR-100-220427-07181'],
   )
   assert.match(
@@ -151,15 +171,14 @@ test('documents at an address, its house number not the start of another', async
   )
 })
 
-test('a key Infostatyba holds no documents for is an empty list, not an error', async () => {
+test('a key Infostatyba holds no documents for is one sentence saying so, not an error', async () => {
   const { client } = await quick()
   const answer = await client.call('statyba_documents', { unique_number: '1111-2222-3333' })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.documents, [])
-  assert.equal(answer.json.complete, true)
+  assert.equal(answer.text, 'No construction documents for unique number 1111-2222-3333.')
 })
 
-test('past the rows one answer reads, the newest documents are answered and complete is false', async () => {
+test('past the rows one answer reads, the newest documents are answered and said not to be all', async () => {
   const { client, api } = await quick()
   const [row] = savedRows(STATINYS, 'unique-1192-5002-0018').filter((r) => r.dokumento_reg_nr)
   api.rows.set(
@@ -171,8 +190,11 @@ test('past the rows one answer reads, the newest documents are answered and comp
   )
   const answer = await client.call('statyba_documents', HOUSE)
   assert.equal(answer.isError, false, answer.text)
-  assert.equal(answer.json.complete, false)
-  assert.equal(documentsOf(answer.json).length, 50)
+  assert.match(
+    answer.text,
+    /^## Construction documents: unique number 1192-5002-0018, 50 answered; there are more\n/,
+  )
+  assert.equal(documentsOf(answer.text).length, 50)
 })
 
 test('bad arguments are refused before the API is asked', async () => {

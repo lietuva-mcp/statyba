@@ -2,10 +2,11 @@ import { ArgumentError } from '#errors/argument-error'
 import { addressFrom } from '#statyba/address'
 import { quoted } from '#statyba/fields'
 
-/** What a call looks for: the Spinta filter finding it, the key as answered back, and which rows' addresses are it. */
+/** What a call looks for: the Spinta filter finding it, the key as an answer names it, and which rows' addresses are it. */
 export type Lookup = {
   filter: string
-  query: Record<string, string>
+  /** The key as written back: "unique number 1192-5002-0018", or an address with its place. */
+  searched: string
   /** Whether a row's address is the one asked for; every row is, for a key that is no address. */
   holds: (written: string | null) => boolean
 }
@@ -58,7 +59,7 @@ export function uniqueNumber(args: Record<string, unknown>): Lookup {
   }
   return {
     filter: `unikalus_numeris=${quoted(number)}`,
-    query: { unique_number: number },
+    searched: `unique number ${number}`,
     holds: () => true,
   }
 }
@@ -81,7 +82,7 @@ export function cadastralNumber(args: Record<string, unknown>): Lookup {
   const filter = [...written].map((p) => `kadastro_nr=${quoted(`${area}/${block}:${p}`)}`)
   return {
     filter: `(${filter.join('|')})`,
-    query: { cadastral_number: number },
+    searched: `cadastral number ${number}`,
     holds: () => true,
   }
 }
@@ -95,7 +96,7 @@ export function documentNumber(args: Record<string, unknown>): Lookup {
   }
   return {
     filter: `dokumento_reg_nr=${quoted(number)}`,
-    query: { document_number: number },
+    searched: `document number ${number}`,
     holds: () => true,
   }
 }
@@ -109,7 +110,7 @@ export function certificateNumber(args: Record<string, unknown>): Lookup {
   }
   return {
     filter: `nr=${quoted(number)}`,
-    query: { certificate_number: number },
+    searched: `certificate number ${number}`,
     holds: () => true,
   }
 }
@@ -121,7 +122,7 @@ export function address(args: Record<string, unknown>): Lookup {
   const found = addressFrom(args.address, args.place)
   return {
     filter: found.filter,
-    query: { address: found.address, place: found.place },
+    searched: `${found.address}, ${found.place}`,
     holds: (written) => written !== null && found.holds(written),
   }
 }

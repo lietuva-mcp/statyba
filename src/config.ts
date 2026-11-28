@@ -9,6 +9,8 @@ export type Config = {
   pace: number
   /** Who is asking, sent with every request rather than passing for a browser. */
   userAgent: string
+  /** The time now, whose day every answer says it was read on: the system's, or a test's fixed one. */
+  clock: () => Date
 }
 
 /** Statybos sektoriaus vystymo agentūra's open data, as data.gov.lt serves it. */
@@ -24,7 +26,12 @@ const OPERATOR = /^[A-Za-z0-9][A-Za-z0-9.-]{0,99}$/
  * their name goes into the user agent, so an API seeing many people's requests from one address knows whose they are.
  */
 export function configFrom(env: Record<string, string | undefined>): Config {
-  return { api: PRODUCTION, pace: PACE_MS, userAgent: userAgent(env.LIETUVA_MCP_OPERATOR) }
+  return {
+    api: PRODUCTION,
+    pace: PACE_MS,
+    userAgent: userAgent(env.LIETUVA_MCP_OPERATOR),
+    clock: () => new Date(),
+  }
 }
 
 function userAgent(operator: string | undefined): string {

@@ -1,17 +1,29 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 import { savedRows } from '#test/fake-api'
-import { closeWorlds, quick } from '#test/world'
+import { tableAfter } from '#test/markdown'
+import { closeWorlds, quick, READ_ON } from '#test/world'
 
 afterEach(closeWorlds)
 
 const SERTIFIKATAS = 'pen_sertifikatai/Sertifikatas'
 
-type Certificate = Record<string, unknown>
-
-function certificatesOf(json: Record<string, unknown>): Certificate[] {
-  return json.certificates as Certificate[]
+/** The certificates an answer lists, in its order. */
+function certificatesOf(text: string): Record<string, string>[] {
+  return tableAfter(text, '## ')
 }
+
+/** Rotušės a. 1 in Kaunas: a shop's certificate, two flats' typical ones, and an older one of an office. */
+const ROTUSES_1 = `## Energy performance certificates: Rotušės a. 1, Kaunas, 4 found
+
+| Number | Class | Purpose | Purpose group | Address | Typical flat | Heated area (m²) | Heating energy | CO2 | Heat sources | Issued | Valid until | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PR-0309-03790 | G | PR | VIES | Rotušės a. 1, Kaunas, Kauno m. sav. | no | 16.36 | 511.7 | 457.42 | Šil.šaltinis_1: Šildymas elektra | 2022-06-03 | 2032-06-03 | — |
+| KG-0500-07619 | G | KG | GYV | Rotušės a. 1-3, Kauno m., Kauno m. sav. | yes | 70.84 | — | — | — | 2021-04-06 | 2031-04-06 | — |
+| AD-0034-00356 | E | AD | VIES | Rotušės a. 1, Kauno m., Kauno m. sav. | no | 37.36 | 395.72 | 121.9 | Šil.šaltinis_1: Šilumos tinklai + centrinis šilumos punktas | 2015-04-17 | 2025-04-17 | — |
+| KG-0235-1203 | G | KG | GYV | Rotušės a. 1 - 7, Kaunas, Kauno m. sav. | yes | 97.1 | — | — | — | 2013-11-07 | 2023-11-07 | — |
+
+_Source: Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų energinio naudingumo sertifikatus (open data, data.gov.lt/datasets/2366), CC BY 4.0, read ${READ_ON}._`
 
 test("a building's certificates at its address, newest first: its own, and its flats'", async () => {
   const { client, api } = await quick()
@@ -20,34 +32,8 @@ test("a building's certificates at its address, newest first: its own, and its f
     place: 'Kaunas',
   })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, { address: 'Rotušės a. 1', place: 'Kaunas' })
-  assert.equal(answer.json.complete, true)
-  assert.match(String(answer.json.source), /data\.gov\.lt\/datasets\/2366, CC BY 4\.0/)
   // Rotušės a. 10, 11, 12, 15, 17, 18 and 19 hold "Rotušės a. 1" too, and are other buildings.
-  assert.deepEqual(
-    certificatesOf(answer.json).map((c) => [c.number, c.address]),
-    [
-      ['PR-0309-03790', 'Rotušės a. 1, Kaunas, Kauno m. sav.'],
-      ['KG-0500-07619', 'Rotušės a. 1-3, Kauno m., Kauno m. sav.'],
-      ['AD-0034-00356', 'Rotušės a. 1, Kauno m., Kauno m. sav.'],
-      ['KG-0235-1203', 'Rotušės a. 1 - 7, Kaunas, Kauno m. sav.'],
-    ],
-  )
-  assert.deepEqual(certificatesOf(answer.json)[0], {
-    number: 'PR-0309-03790',
-    class: 'G',
-    purpose: 'PR',
-    purpose_group: 'VIES',
-    address: 'Rotušės a. 1, Kaunas, Kauno m. sav.',
-    typical_flat: false,
-    heated_area_m2: 16.36,
-    heating_energy: 511.7,
-    co2: 457.42,
-    heat_sources: 'Šil.šaltinis_1: Šildymas elektra',
-    issued: '2022-06-03',
-    valid_until: '2032-06-03',
-    note: null,
-  })
+  assert.equal(answer.text, ROTUSES_1)
   assert.equal(api.seen.length, 1)
   const [query = ''] = api.seen
   assert.match(
@@ -67,7 +53,7 @@ test("a flat's certificate by its address, however the hyphen before its number 
     const answer = await client.call('statyba_energy_certificates', { address, place: 'Tauragė' })
     assert.equal(answer.isError, false, answer.text)
     assert.deepEqual(
-      certificatesOf(answer.json).map((c) => c.number),
+      certificatesOf(answer.text).map((c) => c.Number),
       [number],
     )
   }
@@ -81,28 +67,31 @@ test('a typical flat certificate carries no energy figures: they are null, not z
     certificate_number: 'kg-0483-09439',
   })
   assert.equal(answer.isError, false, answer.text)
-  assert.deepEqual(answer.json.query, { certificate_number: 'KG-0483-09439' })
-  const [certificate] = certificatesOf(answer.json)
-  assert.equal(certificate?.typical_flat, true)
-  assert.equal(certificate?.heating_energy, null)
-  assert.equal(certificate?.co2, null)
-  assert.equal(certificate?.heat_sources, null)
-  assert.equal(certificate?.heated_area_m2, 36.57)
+  assert.match(
+    answer.text,
+    /^## Energy performance certificates: certificate number KG-0483-09439, 1 found\n/,
+  )
+  const [certificate] = certificatesOf(answer.text)
+  assert.equal(certificate?.['Typical flat'], 'yes')
+  assert.equal(certificate?.['Heating energy'], '—')
+  assert.equal(certificate?.CO2, '—')
+  assert.equal(certificate?.['Heat sources'], '—')
+  assert.equal(certificate?.['Heated area (m²)'], '36.57')
 })
 
-test('an address or number with no certificate is an empty list, not an error', async () => {
+test('an address or number with no certificate is one sentence saying so, not an error', async () => {
   const { client } = await quick()
-  for (const args of [
-    { address: 'Voveraičių g. 3', place: 'Alytus' },
-    { certificate_number: 'KG-0000-00000' },
-  ]) {
+  for (const [args, searched] of [
+    [{ address: 'Voveraičių g. 3', place: 'Alytus' }, 'Voveraičių g. 3, Alytus'],
+    [{ certificate_number: 'KG-0000-00000' }, 'certificate number KG-0000-00000'],
+  ] as const) {
     const answer = await client.call('statyba_energy_certificates', args)
     assert.equal(answer.isError, false, answer.text)
-    assert.deepEqual(answer.json.certificates, [])
+    assert.equal(answer.text, `No energy performance certificates for ${searched}.`)
   }
 })
 
-test('past the certificates one answer reads, the newest are answered and complete is false', async () => {
+test('past the certificates one answer reads, the newest are answered and said not to be all', async () => {
   const { client, api } = await quick()
   const [row] = savedRows(SERTIFIKATAS, 'address-ateities-tak-3-taura')
   api.rows.set(
@@ -114,8 +103,11 @@ test('past the certificates one answer reads, the newest are answered and comple
     place: 'Tauragė',
   })
   assert.equal(answer.isError, false, answer.text)
-  assert.equal(answer.json.complete, false)
-  assert.equal(certificatesOf(answer.json).length, 100)
+  assert.match(
+    answer.text,
+    /^## Energy performance certificates: [^\n]*, 100 answered; there are more\n/,
+  )
+  assert.equal(certificatesOf(answer.text).length, 100)
 })
 
 test('bad arguments are refused before the API is asked', async () => {
