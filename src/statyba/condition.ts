@@ -1,11 +1,15 @@
+import type { Source } from '#mcp/markdown'
 import type { Lookup } from '#statyba/args'
 import { amount, fieldsOf, flag, quoted, required, text, whole } from '#statyba/fields'
 import type { Spinta } from '#statyba/spinta'
 
 /** The attribution CC BY 4.0 asks of an answer. */
-export const CONDITION_SOURCE =
-  'Statybos sektoriaus vystymo agentūra, Pastatų ir jų elementų rizikos bei nusidėvėjimo duomenų rinkiniai ' +
-  '(open data, data.gov.lt/datasets/4143, CC BY 4.0)'
+export const CONDITION_SOURCE: Source = {
+  from:
+    'Statybos sektoriaus vystymo agentūra, Pastatų ir jų elementų rizikos bei nusidėvėjimo duomenų rinkiniai ' +
+    '(open data, data.gov.lt/datasets/4143)',
+  licence: 'CC BY 4.0',
+}
 
 const DATASET = 'pastatu_duomenu_bankas'
 
@@ -63,10 +67,9 @@ export type Building = {
 }
 
 export type Condition = {
-  query: Record<string, string>
+  searched: string
   buildings: Building[]
   complete: boolean
-  source: string
 }
 
 type Assessed = { id: string; building: Building }
@@ -91,10 +94,9 @@ export async function conditionOf(
   const found = searched.filter((a) => lookup.holds(a.building.address))
   const kept = found.slice(0, BUILDING_LIMIT)
   const answer = {
-    query: lookup.query,
+    searched: lookup.searched,
     buildings: kept.map((a) => a.building),
     complete: searched.length < SEARCH_LIMIT && found.length <= BUILDING_LIMIT,
-    source: CONDITION_SOURCE,
   }
   if (kept.length === 0) return answer
   const ids = `(${kept.map((a) => `objekto_id=${quoted(a.id)}`).join('|')})`

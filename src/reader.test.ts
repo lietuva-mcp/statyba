@@ -6,6 +6,7 @@ import { BusyError } from '#errors/busy-error'
 import { MAX_QUEUE_MS, PACE_MS, Pacer } from '#site/pacer'
 import { ANSWER_LIMIT, TIMEOUT_MS } from '#statyba/spinta'
 import { FakeSite } from '#test/fake-site'
+import { tableAfter } from '#test/markdown'
 import { closeWorlds, quick, world } from '#test/world'
 
 afterEach(closeWorlds)
@@ -38,7 +39,7 @@ test('a server fault is asked once more and answered when it passes', async () =
     api.fault = fault
     const answer = await documents(client)
     assert.equal(answer.isError, false, `${fault}: ${answer.text}`)
-    assert.equal((answer.json.documents as unknown[]).length, 7)
+    assert.equal(tableAfter(answer.text, '### Documents').length, 7)
     assert.equal(api.seen.length, 2, `${fault} was not asked again once`)
     assert.equal(api.seen[0], api.seen[1])
   }
@@ -112,7 +113,7 @@ test('a redirect on the API is followed, in its own turn', async () => {
   api.redirects = 1
   const answer = await documents(client)
   assert.equal(answer.isError, false, answer.text)
-  assert.equal((answer.json.documents as unknown[]).length, 7)
+  assert.equal(tableAfter(answer.text, '### Documents').length, 7)
   assert.equal(api.seen.length, 2)
   const [first = 0, second = 0] = api.arrived
   assert.ok(second - first >= PACE_MS - 5, 'the redirect was not paced')

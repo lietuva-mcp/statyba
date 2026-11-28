@@ -31,6 +31,10 @@ The API filters every one of these on its side, so no call reads a table through
 left out: Infostatyba's 6.6 million rows would answer it with thousands of documents, and the address already names
 the place.
 
+The answer is Markdown: a heading naming what was searched and how many were found, the results as tables (a
+building's scores as `**Label:** value` lines), `—` where the data gives no value, and the source on the last line.
+A search that finds nothing is one sentence saying so.
+
 What it does not do: name an owner, builder, applicant or certifying expert (the open data holds no owner or builder,
 and the expert's number is left out), read SSVA's registers of qualified people and contractors (see below), or log
 in to anything.
@@ -95,8 +99,9 @@ lists the laws and the privacy policy, and the datasets are CC BY 4.0.
 | `statyba_building_condition` | [Pastatų ir jų elementų rizikos bei nusidėvėjimo duomenų rinkiniai](https://data.gov.lt/datasets/4143/) (`datasets/gov/ssva/pastatu_duomenu_bankas`), updated weekly | CC BY 4.0 |
 
 The licences were read on each dataset's page on data.gov.lt (2026-11-28), its "Licencija" line. Every answer carries
-its attribution in a `source` field, such as `Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų energinio
-naudingumo sertifikatus (open data, data.gov.lt/datasets/2366, CC BY 4.0)`. Pass it on with what you use.
+its attribution on its last line, such as `_Source: Statybos sektoriaus vystymo agentūra, Duomenys apie pastatų
+energinio naudingumo sertifikatus (open data, data.gov.lt/datasets/2366), CC BY 4.0, read 2026-11-28._`. Pass it on
+with what you use.
 
 SSVA's other datasets are not read:
 
@@ -123,7 +128,7 @@ What to know about it:
   the start of another: Šilo g. 39 is not 39A nor 391. A like-named place in the same municipality can still match:
   every answer gives each address as the data writes it.
 - **Typical flat certificates carry no figures.** 1 404 of 3 000 certificates sampled are marked a typical flat's
-  (tipinio buto), and every one has 0 for heating and CO2 and no heat source; they are answered as null.
+  (tipinio buto), and every one has 0 for heating and CO2 and no heat source; they are answered as `—`.
 - **The certificates' units are not given.** The open data names none for heating energy and CO2; they are as the
   certificate writes them.
 - **The data bank covers some 6 000 buildings** (6 133, 2026-11-28), and its scores are as it gives them: it says

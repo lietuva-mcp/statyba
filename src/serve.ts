@@ -16,10 +16,11 @@ const INSTRUCTIONS =
 /** The server config describes. Every tool shares one API client, so they share one pace. */
 export function serverFor(config: Config): McpServer {
   const api = new Spinta(originOf(config.api), config.pace, config.userAgent)
+  const reading = { api, clock: config.clock }
   return new McpServer({ name: 'statyba', version: VERSION, instructions: INSTRUCTIONS }, [
-    documentsTool(api),
-    certificatesTool(api),
-    conditionTool(api),
+    documentsTool(reading),
+    certificatesTool(reading),
+    conditionTool(reading),
   ])
 }
 
