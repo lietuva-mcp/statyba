@@ -8,6 +8,8 @@ reads the open data of Statybos sektoriaus vystymo agentūra (SSVA), Infostatyba
 
 Zero dependencies: Node's own `fetch`, and nothing else.
 
+**Lietuviškai:** Statybos sektoriaus vystymo agentūros atviri duomenys: statybos leidimai, statybos užbaigimo deklaracijos ir kiti „Infostatybos“ dokumentai pagal pastatą, sklypą ar adresą, energinio naudingumo sertifikatai ir pastato nusidėvėjimas. Kaip įsidiegti: [lietuva.dev/lt/mcp/statyba](https://lietuva.dev/lt/mcp/statyba).
+
 ---
 
 ## What it can do

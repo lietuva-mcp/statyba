@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lietuva-mcp/statyba",
+  "title": "Statyba: building permits",
+  "description": "Lithuanian building permits, energy performance certificates and building condition.",
+  "websiteUrl": "https://lietuva.dev/mcp/statyba",
+  "repository": {
+    "url": "https://github.com/lietuva-mcp/statyba",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@lietuva-mcp/statyba",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
