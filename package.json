@@ -1,6 +1,7 @@
 {
   "name": "@lietuva-mcp/statyba",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.lietuva-mcp/statyba",
   "description": "Construction in Lithuania for Claude and any MCP client: a building's or plot's permits and other construction documents, its energy performance certificates and its condition, from the open data of Statybos sektoriaus vystymo agentūra (Infostatyba). Zero dependencies.",
   "type": "module",
   "imports": {
@@ -36,7 +37,7 @@
     "type": "git",
     "url": "git+https://github.com/lietuva-mcp/statyba.git"
   },
-  "homepage": "https://github.com/lietuva-mcp/statyba",
+  "homepage": "https://lietuva.dev/mcp/statyba",
   "bugs": {
     "url": "https://github.com/lietuva-mcp/statyba/issues"
   },
@@ -49,7 +50,10 @@
     "open-data",
     "mcp",
     "model-context-protocol",
-    "claude"
+    "claude",
+    "mcp-server",
+    "lietuva",
+    "ai-agents"
   ],
   "lietuva": {
     "domain": "ssva.lt",
